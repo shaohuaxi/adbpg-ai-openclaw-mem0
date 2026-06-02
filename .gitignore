@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+*.db
+.claude/
+.claude-*/dist/
+*.tgz
+.DS_Store

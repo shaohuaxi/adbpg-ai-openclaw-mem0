@@ -1,0 +1,79 @@
+{
+  "name": "@adbpg-ai/openclaw-mem0",
+  "version": "1.0.1",
+  "type": "module",
+  "description": "OpenClaw memory plugin for AnalyticDB for PostgreSQL Long-Term Memory service. Apache-2.0 fork of @mem0/openclaw-mem0 with self-hosted endpoint compatibility.",
+  "license": "Apache-2.0",
+  "author": "Alibaba Cloud AnalyticDB Team",
+  "homepage": "https://help.aliyun.com/zh/analyticdb/analyticdb-for-postgresql/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aliyun/adbpg-ai-openclaw-mem0"
+  },
+  "bugs": {
+    "url": "https://github.com/aliyun/adbpg-ai-openclaw-mem0/issues"
+  },
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "memory",
+    "long-term-memory",
+    "adbpg",
+    "analyticdb",
+    "alibaba-cloud",
+    "mem0-compatible"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "skills",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "0.34.47",
+    "mem0ai": "3.0.3"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.4.24",
+      "minGatewayVersion": ">=2026.4.24"
+    },
+    "build": {
+      "openclawVersion": "2026.4.24",
+      "pluginSdkVersion": "2026.4.24"
+    },
+    "install": {
+      "npmSpec": "@adbpg-ai/openclaw-mem0"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@vitest/coverage-v8": "^4.0.18",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^4.0.18"
+  },
+  "pnpm": {
+    "overrides": {
+      "protobufjs@<7.5.5": "^7.5.5"
+    }
+  }
+}

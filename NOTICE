@@ -1,0 +1,87 @@
+@adbpg-ai/openclaw-mem0
+Copyright 2026 Alibaba Cloud Computing Co., Ltd. and its affiliates.
+
+This product is a derivative work of the upstream @mem0/openclaw-mem0
+plugin (https://github.com/mem0ai/mem0/tree/main/openclaw),
+Copyright 2023 Taranjeet Singh and the Mem0 contributors,
+licensed under the Apache License, Version 2.0.
+
+The upstream Apache License, Version 2.0 grant continues to apply to all
+unmodified portions of this work; the same license applies to the
+modifications made by Alibaba Cloud listed below.
+
+------------------------------------------------------------------------
+Modifications by Alibaba Cloud (forked from upstream version 1.0.11)
+------------------------------------------------------------------------
+
+1. providers.ts
+   - PlatformProvider._init() now pre-sets `client.telemetryId` to a
+     non-empty value when the configured `baseUrl` points at a host other
+     than `api.mem0.ai`. This bypasses the upstream SDK's automatic
+     `GET /v1/ping/` probe, which assumes a Mem0-cloud-shaped response.
+     The change makes the plugin compatible with self-hosted, Mem0
+     protocol-compatible long-memory services (notably the AnalyticDB
+     for PostgreSQL Long-Term Memory service operated by Alibaba Cloud)
+     that may not implement that probe endpoint, and as a side effect
+     disables PostHog telemetry phone-home for those self-hosted
+     deployments.
+
+2. openclaw.plugin.json
+   - `configSchema.baseUrl.description` updated to document the
+     ADBPG / self-hosted use case.
+   - `uiHints.baseUrl` added to surface `baseUrl` configuration in
+     the OpenClaw setup wizard.
+   - `description` updated to clarify the ADBPG focus of this build.
+
+3. index.ts (added in 1.0.1)
+   - Auto-recall hook: `Promise.race([recallWork(), timeoutPromise])`
+     previously did not cancel the underlying `setTimeout`, so when
+     `recallWork()` won the race the timer kept ticking and eventually
+     logged a spurious `recall timed out` line. Added a `recallDone`
+     flag set when `recallWork()` resolves and checked inside the
+     timeout callback to suppress the false-positive log.
+   - `RECALL_TIMEOUT_MS` default raised from 8s to 30s to accommodate
+     cross-region ADBPG deployments where embed cold-start latency may
+     exceed the original 8s budget. Real timeouts (i.e. true network
+     hangs) still fail closed and skip injection without blocking the
+     agent.
+
+4. README.md
+   - Rewritten so the ADBPG Long-Term Memory configuration is the primary
+     documented path. The original Mem0 Cloud documentation is preserved
+     as an alternative configuration.
+   - Added a top-of-file disclaimer that this package is a fork.
+
+5. package.json, CHANGELOG.md, NOTICE
+   - Repackaged under the `@adbpg-ai/openclaw-mem0` npm name with
+     independent versioning starting at 1.0.0. CHANGELOG and NOTICE files
+     were created to record provenance.
+
+No other files were modified relative to upstream version 1.0.11.
+
+------------------------------------------------------------------------
+Trademark
+------------------------------------------------------------------------
+
+"Mem0" and "mem-zero" are trademarks of mem0.ai. Use of those marks in
+this product is limited to reasonable and customary use to describe the
+origin of the unmodified upstream Work, as permitted by Section 6 of the
+Apache License, Version 2.0. This product is not endorsed by, sponsored
+by, or otherwise affiliated with mem0.ai.
+
+"OpenClaw" is a trademark of its respective owner. Use of that mark in
+this product is similarly limited to descriptive reference.
+
+"AnalyticDB" and "AnalyticDB for PostgreSQL" are trademarks of Alibaba
+Cloud Computing Co., Ltd.
+
+------------------------------------------------------------------------
+Upstream copyright preservation
+------------------------------------------------------------------------
+
+The upstream @mem0/openclaw-mem0 package and the broader Mem0 project
+do not currently ship a NOTICE file in their source distribution; the
+Apache 2.0 LICENSE file from the upstream Mem0 project is preserved
+in this distribution as `LICENSE`, and all upstream copyright lines and
+in-source attribution are retained unmodified in the derivative source
+files.
