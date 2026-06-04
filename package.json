@@ -8,10 +8,10 @@
   "homepage": "https://help.aliyun.com/zh/analyticdb/analyticdb-for-postgresql/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aliyun/adbpg-ai-openclaw-mem0"
+    "url": "git@gitlab.alibaba-inc.com:garuda/adbpg-ai-openclaw-mem0.git"
   },
   "bugs": {
-    "url": "https://github.com/aliyun/adbpg-ai-openclaw-mem0/issues"
+    "url": "https://gitlab.alibaba-inc.com/garuda/adbpg-ai-openclaw-mem0/issues"
   },
   "keywords": [
     "openclaw",
